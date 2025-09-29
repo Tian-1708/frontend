@@ -23,7 +23,7 @@ const Settings = () => {
       const token = localStorage.getItem('token');
       if (!token) return navigate('/');
       try {
-        const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/settings', { headers: { 'x-auth-token': token } });
+        const res = await axios.get('http://localhost:5000/api/settings', { headers: { 'x-auth-token': token } });
         setSettings({
           dark_mode: res.data.dark_mode === 1,
         });
