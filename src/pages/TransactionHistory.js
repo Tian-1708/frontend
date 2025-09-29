@@ -20,7 +20,7 @@ const TransactionHistory = () => {
         }
         setLoading(true);
         try {
-            const res = await axios.get(`http://localhost:5000/api/transactions/filter?timeframe=${timeframe}&walletId=${walletId}`, {
+            const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/transactions/filter?timeframe=${timeframe}&walletId=${walletId}`, {
                 headers: { 'x-auth-token': token }
             });
             setTransactions(res.data);
