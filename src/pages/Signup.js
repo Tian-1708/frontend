@@ -19,7 +19,7 @@ const Signup = () => {
       return;
     }
     try {
-      await axios.post(`${process.env.REACT_APP_API_URL}/api/register', { name, email, password });
+      await axios.post('http://localhost:5000/api/register', { name, email, password });
       navigate('/');
     } catch (err) {
       if (err.response && err.response.status === 400) {
