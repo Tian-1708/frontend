@@ -19,7 +19,7 @@ const SavingsGoals = () => {
             return;
         }
         try {
-            const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/user-dashboard', {
+            const res = await axios.get('http://localhost:5000/api/user-dashboard', {
                 headers: { 'x-auth-token': token }
             });
             setGoals(res.data.goals);
