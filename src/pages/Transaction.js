@@ -24,7 +24,7 @@ const Transaction = () => {
       return;
     }
     try {
-      const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/wallets', {
+      const res = await axios.get('http://localhost:5000/api/wallets', {
         headers: { 'x-auth-token': token }
       });
       setWallets(res.data);
