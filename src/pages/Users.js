@@ -20,7 +20,7 @@ const Users = () => {
                 return;
             }
             try {
-                const res = await axios.get(`http://localhost:5000/api/admin-users?page=${currentPage}&limit=${usersPerPage}&search=${searchQuery}`, {
+                const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/admin-users?page=${currentPage}&limit=${usersPerPage}&search=${searchQuery}`, {
                     headers: { 'x-auth-token': token }
                 });
                 setUsers(res.data.users);
