@@ -19,12 +19,12 @@ const UserDashboard = () => {
       return;
     }
     try {
-      const dashboardRes = await axios.get('http://localhost:5000/api/user-dashboard', {
+      const dashboardRes = await axios.get(`${process.env.REACT_APP_API_URL}/api/user-dashboard', {
         headers: { 'x-auth-token': token }
       });
       setDashboardData(dashboardRes.data);
 
-      const walletsRes = await axios.get('http://localhost:5000/api/wallets', {
+      const walletsRes = await axios.get(`${process.env.REACT_APP_API_URL}/api/wallets', {
         headers: { 'x-auth-token': token }
       });
       const totalBalance = walletsRes.data.reduce((acc, wallet) => acc + parseFloat(wallet.balance), 0);
