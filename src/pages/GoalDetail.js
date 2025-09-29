@@ -19,7 +19,7 @@ const GoalDetail = () => {
   const fetchGoalDetails = useCallback(async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get(`http://localhost:5000/api/goal/${goalId}`, {
+      const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/goal/${goalId}`, {
         headers: { 'x-auth-token': token }
       });
       setGoal(res.data.goal);
