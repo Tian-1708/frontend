@@ -19,7 +19,7 @@ const UserDetails = () => {
                 return;
             }
             try {
-                const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/admin/user/${id}`, {
+                const res = await axios.get(`http://localhost:5000/api/admin/user/${id}`, {
                     headers: { 'x-auth-token': token }
                 });
                 setUser(res.data.user);
@@ -45,7 +45,7 @@ const UserDetails = () => {
         if (window.confirm('Are you sure you want to reset this user\'s password? A new password will be generated.')) {
             try {
                 const token = localStorage.getItem('token');
-                const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/admin/reset-password/${id}`, {}, {
+                const res = await axios.post(`http://localhost:5000/api/admin/reset-password/${id}`, {}, {
                     headers: { 'x-auth-token': token }
                 });
                 alert(`Password reset successful! New password: ${res.data.newPassword}`);
