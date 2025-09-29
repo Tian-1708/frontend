@@ -21,7 +21,7 @@ const AdminTransactions = () => {
       }
       try {
 
-        const res = await axios.get`${process.env.REACT_APP_API_URL}/api`/admin-transactions?page=${currentPage}&limit=${transactionsPerPage}&search=${searchQuery}`, {
+        const res = await axios.get`${process.env.REACT_APP_API_URL}/api/admin-transactions?page=${currentPage}&limit=${transactionsPerPage}&search=${searchQuery}`, {
           headers: { 'x-auth-token': token }
         });
         setTransactions(res.data.transactions);
