@@ -20,7 +20,7 @@ const Profile = () => {
       return;
     }
     try {
-      const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/profile', {
+      const res = await axios.get('http://localhost:5000/api/profile', {
         headers: { 'x-auth-token': token },
       });
       setProfileData(res.data);
