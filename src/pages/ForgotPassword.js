@@ -13,7 +13,7 @@ const ForgotPassword = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post(`${process.env.REACT_APP_API_URL}/api`/forgot-password', { email });
+      const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/forgot-password', { email });
       setMessage(res.data.msg);
       setToken(res.data.token);
       setError('');
